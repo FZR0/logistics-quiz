@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>物流與供應鏈系統設計｜互動刷題系統</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="回到刷題首頁">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M14 6.5L21 10.3V17.7L14 21.5L7 17.7V10.3L14 6.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M14 14L21 10.3M14 14L7 10.3M14 14V21.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">物流與供應鏈系統設計</div>
+          <div class="brand-subtitle">《現代物流管理》6版 · 完整刷題系統</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主導覽">
+        <button class="nav-btn active" data-nav="setup">
+          <span>開始刷題</span>
+        </button>
+        <button class="nav-btn" data-nav="history">
+          <span>歷史紀錄</span>
+          <span class="nav-badge" id="navHistoryBadge">0</span>
+        </button>
+        <button class="nav-btn" data-nav="mistakes">
+          <span>錯題本</span>
+          <span class="nav-badge nav-badge-danger" id="navMistakesBadge">0</span>
+        </button>
+        <button class="nav-btn" data-nav="bank">
+          <span>題庫總覽</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggleBtn" title="切換淺色／深色模式" aria-label="切換深淺色主題">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== 視圖 1：刷題設定首頁 ==================== -->
+    <section id="view-setup" class="view active">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="pill-tag">Ch01 – Ch12 全收錄 · 離線可用</span>
+          <h1>物流與供應鏈系統設計 刷題工作台</h1>
+          <p>收錄張有恆《現代物流管理》6 版全 12 章共 <strong id="heroTotalQuestions">169</strong> 題選擇題，支援 30 題／自定義題數／全題庫隨機抽題、即時作答計時、精準錯題比對解析與完整歷史成績追蹤。</p>
+        </div>
+        <div class="hero-stats">
+          <div class="mini-stat">
+            <div class="mini-stat-value" id="homeStatAttempts">0</div>
+            <div class="mini-stat-label">累積測驗次數</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-value" id="homeStatAvg">--</div>
+            <div class="mini-stat-label">歷史平均分數</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-value mini-stat-danger" id="homeStatMistakes">0</div>
+            <div class="mini-stat-label">待複習錯題</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <!-- 左側：模式 + 章節 -->
+        <div class="setup-primary">
+          <!-- 步驟 1：選擇模式 -->
+          <div class="card">
+            <div class="card-head">
+              <h2>1. 選擇出題模式</h2>
+              <span class="hint-text">目前可抽題庫上限：<strong id="availableCountText">169</strong> 題</span>
+            </div>
+
+            <div class="mode-cards" role="radiogroup" aria-label="刷題模式">
+              <label class="mode-card selected" data-mode-card="preset30">
+                <input type="radio" name="quizMode" value="preset30" checked />
+                <div class="mode-card-top">
+                  <span class="mode-title">30 題標準隨機</span>
+                  <span class="tag tag-primary">推薦</span>
+                </div>
+                <p class="mode-desc">從勾選範圍隨機抽取 30 題，適合日常快速演練與保持手感。</p>
+              </label>
+
+              <label class="mode-card" data-mode-card="custom">
+                <input type="radio" name="quizMode" value="custom" />
+                <div class="mode-card-top">
+                  <span class="mode-title">自定義隨機題數</span>
+                  <span class="tag tag-accent">30～自訂</span>
+                </div>
+                <p class="mode-desc">自由設定抽題數量（可選 30 題以上或任意 1～169 題），彈性規劃刷題量。</p>
+              </label>
+
+              <label class="mode-card" data-mode-card="all_random">
+                <input type="radio" name="quizMode" value="all_random" />
+                <div class="mode-card-top">
+                  <span class="mode-title">全隨機測驗</span>
+                  <span class="tag tag-teal">全題庫</span>
+                </div>
+                <p class="mode-desc">將所選章節的所有題目（全選 169 題）完全打亂，一次徹底掃蕩。</p>
+              </label>
+            </div>
+
+            <!-- 自定義題數控制列 -->
+            <div class="custom-count-panel hidden" id="customCountPanel">
+              <div class="custom-count-header">
+                <label for="customCountInput">自定義抽題數量：</label>
+                <div class="number-input-wrap">
+                  <input type="number" id="customCountInput" min="1" max="169" value="50" />
+                  <span>題</span>
+                </div>
+              </div>
+              <input type="range" id="customCountSlider" min="1" max="169" value="50" class="range-slider" />
+              <div class="quick-count-chips" id="quickCountChips">
+                <button type="button" class="chip-btn" data-quick-count="30">30 題</button>
+                <button type="button" class="chip-btn" data-quick-count="50">50 題</button>
+                <button type="button" class="chip-btn" data-quick-count="80">80 題</button>
+                <button type="button" class="chip-btn" data-quick-count="100">100 題</button>
+                <button type="button" class="chip-btn" data-quick-count="120">120 題</button>
+                <button type="button" class="chip-btn" data-quick-count="max">全部上限</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 步驟 2：章節範圍 -->
+          <div class="card">
+            <div class="card-head">
+              <h2>2. 選擇章節範圍</h2>
+              <div class="chapter-quick-actions">
+                <button type="button" class="btn-link" id="selectAllChaptersBtn">全選 12 章</button>
+                <button type="button" class="btn-link" id="selectMidtermChaptersBtn">Ch01–06 (85題)</button>
+                <button type="button" class="btn-link" id="selectFinalChaptersBtn">Ch07–12 (84題)</button>
+                <button type="button" class="btn-link" id="clearChaptersBtn">全不選</button>
+              </div>
+            </div>
+            <div class="chapter-grid" id="chapterGrid"></div>
+          </div>
+        </div>
+
+        <!-- 右側：計時、設定與開始卡片 -->
+        <div class="setup-secondary">
+          <div class="card sticky-setup-card">
+            <div class="card-head">
+              <h2>3. 計時與測驗設定</h2>
+            </div>
+
+            <div class="setting-group">
+              <div class="setting-label">計時方式</div>
+              <div class="segmented-control">
+                <button type="button" class="seg-btn active" data-timer-mode="countup">正計時（記錄耗時）</button>
+                <button type="button" class="seg-btn" data-timer-mode="countdown">倒數模擬考</button>
+              </div>
+              <div class="countdown-config hidden" id="countdownConfig">
+                <label for="countdownMinutesInput">限時時間（分鐘）：</label>
+                <div class="countdown-row">
+                  <input type="number" id="countdownMinutesInput" min="1" max="240" value="30" />
+                  <div class="mini-chips">
+                    <button type="button" class="chip-btn" data-countdown="15">15分</button>
+                    <button type="button" class="chip-btn" data-countdown="30">30分</button>
+                    <button type="button" class="chip-btn" data-countdown="45">45分</button>
+                    <button type="button" class="chip-btn" data-countdown="60">60分</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <div class="setting-label">作答版面</div>
+              <div class="segmented-control">
+                <button type="button" class="seg-btn active" data-view-pref="single">單題專注模式</button>
+                <button type="button" class="seg-btn" data-view-pref="list">全卷列表模式</button>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">隨機打亂選項順序 (A/B/C/D)</div>
+                  <div class="toggle-sub">避免背誦選項字母位置，強化真正觀念理解</div>
+                </div>
+                <input type="checkbox" id="shuffleOptionsToggle" class="switch-input" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <label class="toggle-row">
+              <div><div class="toggle-title">逐題練習</div>
+              <div class="toggle-sub">送出本題後鎖定答案，立即看正解與解析。關閉時整卷批改。</div></div>
+              <input type="checkbox" id="instantToggle" class="switch-input" />
+              <span class="switch-slider"></span>
+            </label>
+            <div class="launch-summary" id="launchSummary">
+              <div class="summary-row">
+                <span>本次抽題數</span>
+                <strong id="summaryQuestionCount">30 題</strong>
+              </div>
+              <div class="summary-row">
+                <span>涵蓋章節</span>
+                <strong id="summaryChapterCount">全部 12 章</strong>
+              </div>
+              <div class="summary-row">
+                <span>計時模式</span>
+                <strong id="summaryTimerMode">正計時</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="startQuizBtn">
+              開始隨機刷題
+            </button>
+
+            <button type="button" class="btn btn-outline-danger btn-block hidden" id="quickStartMistakesBtn">
+              針對錯題本重練（<span id="quickMistakeCount">0</span> 題）
+            </button>
+
+            <button type="button" class="btn btn-secondary btn-block" id="practiceStarsBtn">★ 複習星號題</button>
+            <p class="hint-text">成績、錯題和星號只存在此瀏覽器，不會跨裝置同步。</p>
+            <details class="share-box"><summary>分享線上版 QR Code</summary>
+              <img src="share.png" width="200" height="200" alt="掃描開啟線上刷題網站" />
+              <a href="https://fzr0.github.io/logistics-quiz/">https://fzr0.github.io/logistics-quiz/</a>
+            </details>
+            <p class="kbd-hint">提示：單題模式支援鍵盤 <code>A–D</code> / <code>1–4</code> 選答、<code>←</code> <code>→</code> 換題、<code>F</code> 切換星號。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 2：測驗作答畫面 ==================== -->
+    <section id="view-quiz" class="view">
+      <!-- 頂部作答狀態列 -->
+      <div class="quiz-topbar">
+        <div class="quiz-topbar-left">
+          <span class="pill-tag" id="quizModeBadge">30 題標準隨機</span>
+          <div class="quiz-progress-meta">
+            <span>已答 <strong id="quizAnsweredCount">0</strong> / <strong id="quizTotalCount">30</strong> 題</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="quizProgressFill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-topbar-center">
+          <div class="timer-pill" id="quizTimerPill">
+            <span class="timer-icon">⏱</span>
+            <span class="timer-text" id="quizTimerText">00:00</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="pauseTimerBtn">暫停</button>
+        </div>
+
+        <div class="quiz-topbar-right">
+          <div class="segmented-control compact">
+            <button type="button" class="seg-btn active" id="switchSingleViewBtn">單題</button>
+            <button type="button" class="seg-btn" id="switchListViewBtn">全卷</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="topSubmitBtn">交卷批改</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="abortQuizBtn">離開</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- 主題目區 -->
+        <div class="quiz-main">
+          <!-- 單題檢視 -->
+          <div id="singleQuestionContainer" class="card question-stage"></div>
+          <!-- 全卷檢視 -->
+          <div id="listQuestionsContainer" class="question-list-stage hidden"></div>
+        </div>
+
+        <!-- 右側答題卡 -->
+        <aside class="quiz-sidebar">
+          <div class="card navigator-card">
+            <div class="nav-card-head">
+              <h3>答題卡</h3>
+              <span class="nav-card-sub" id="navRemainingText">剩餘 30 題未答</span>
+            </div>
+            <div class="nav-legend">
+              <span><i class="dot dot-answered"></i>已答</span>
+              <span><i class="dot dot-unanswered"></i>未答</span>
+              <span><i class="dot dot-flagged"></i>標記</span>
+            </div>
+            <div class="navigator-grid" id="quizNavigatorGrid"></div>
+            <div class="nav-card-actions">
+              <button type="button" class="btn btn-secondary btn-sm btn-block" id="jumpUnansweredBtn">
+                跳至下一未作答題
+              </button>
+              <button type="button" class="btn btn-primary btn-block" id="sidebarSubmitBtn">
+                提交作答並查看分數
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 3：批改成績與錯題解析 ==================== -->
+    <section id="view-result" class="view">
+      <div class="result-backbar hidden" id="resultHistoryBackbar">
+        <button type="button" class="btn btn-secondary btn-sm" id="backToHistoryBtn">← 返回歷史紀錄列表</button>
+        <span class="history-stamp" id="resultHistoryStamp"></span>
+      </div>
+
+      <!-- 成績儀表板 -->
+      <div class="card result-hero">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 140 140">
+            <circle class="score-ring-bg" cx="70" cy="70" r="58" />
+            <circle class="score-ring-fg" id="resultScoreRing" cx="70" cy="70" r="58" />
+          </svg>
+          <div class="score-ring-center">
+            <div class="score-number" id="resultScoreValue">0</div>
+            <div class="score-unit">分</div>
+          </div>
+        </div>
+
+        <div class="result-hero-info">
+          <div class="result-badges">
+            <span class="grade-pill" id="resultGradePill">A · 表現優異</span>
+            <span class="pill-tag" id="resultModeLabel">30 題標準隨機</span>
+            <span class="pill-tag pill-warn hidden" id="resultTimedOutBadge">時間到自動交卷</span>
+          </div>
+          <h2 id="resultHeadline">測驗批改完成！</h2>
+          <p class="result-subline" id="resultSubline"></p>
+
+          <div class="result-kpi-grid">
+            <div class="kpi-box kpi-correct">
+              <div class="kpi-val" id="resCorrectCount">0</div>
+              <div class="kpi-lbl">答對題數</div>
+            </div>
+            <div class="kpi-box kpi-wrong">
+              <div class="kpi-val" id="resWrongCount">0</div>
+              <div class="kpi-lbl">答錯題數</div>
+            </div>
+            <div class="kpi-box kpi-unanswered">
+              <div class="kpi-val" id="resUnansweredCount">0</div>
+              <div class="kpi-lbl">未作答</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="resElapsedText">00:00</div>
+              <div class="kpi-lbl">作答總耗時</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="resAvgTimeText">0 秒</div>
+              <div class="kpi-lbl">平均每題</div>
+            </div>
+          </div>
+
+          <div class="result-cta-row">
+            <button type="button" class="btn btn-danger hidden" id="retryWrongBtn">只重測本次錯題</button>
+            <button type="button" class="btn btn-primary" id="retakeSameBtn">同條件再刷一次</button>
+            <button type="button" class="btn btn-secondary" id="resultNewQuizBtn">回到設定首頁</button>
+            <button type="button" class="btn btn-ghost" id="resultGotoHistoryBtn">查看歷史紀錄</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 各章節正確率分析 + 快速定位題號條 -->
+      <div class="result-analytics-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>各章節答對率分析</h3>
+            <span class="hint-text">一眼掌握弱點章節</span>
+          </div>
+          <div class="chapter-bars" id="resultChapterBars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>題號對錯總覽</h3>
+            <span class="hint-text">點擊題號快速跳至解析</span>
+          </div>
+          <div class="result-jump-grid" id="resultJumpGrid"></div>
+        </div>
+      </div>
+
+      <!-- 逐題對錯與「錯哪裡 / 應該選哪裡」詳解 -->
+      <div class="card review-section">
+        <div class="review-toolbar">
+          <div>
+            <h3>逐題批改明細</h3>
+            <p class="hint-text">清楚對照你選錯的選項、正確答案與考點解析</p>
+          </div>
+          <div class="filter-tabs" id="reviewFilterTabs">
+            <button type="button" class="filter-tab active" data-review-filter="all">全部 (<span id="rfAllCount">0</span>)</button>
+            <button type="button" class="filter-tab" data-review-filter="wrong">僅看錯題與未答 (<span id="rfWrongCount">0</span>)</button>
+            <button type="button" class="filter-tab" data-review-filter="correct">僅看答對 (<span id="rfCorrectCount">0</span>)</button>
+            <button type="button" class="filter-tab" data-review-filter="flagged">已標記 (<span id="rfFlaggedCount">0</span>)</button>
+          </div>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 4：歷史紀錄 ==================== -->
+    <section id="view-history" class="view">
+      <div class="page-head">
+        <div>
+          <h1>作答歷史紀錄</h1>
+          <p class="hint-text">所有測驗成績與逐題快照皆自動保存於本機瀏覽器，可隨時回看當時錯題或匯出備份。</p>
+        </div>
+        <div class="page-head-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="exportHistoryBtn">匯出 JSON 備份</button>
+          <label class="btn btn-secondary btn-sm file-btn">
+            匯入備份
+            <input type="file" id="importHistoryInput" accept=".json,application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-outline-danger btn-sm" id="clearHistoryBtn">清空紀錄</button>
+        </div>
+      </div>
+
+      <div class="stats-row-5" id="historySummaryRow">
+        <div class="card stat-tile">
+          <div class="stat-tile-val" id="hsTotalAttempts">0</div>
+          <div class="stat-tile-lbl">總測驗次數</div>
+        </div>
+        <div class="card stat-tile">
+          <div class="stat-tile-val" id="hsTotalQuestions">0</div>
+          <div class="stat-tile-lbl">累計作答題數</div>
+        </div>
+        <div class="card stat-tile">
+          <div class="stat-tile-val" id="hsAvgScore">--</div>
+          <div class="stat-tile-lbl">歷史平均分數</div>
+        </div>
+        <div class="card stat-tile">
+          <div class="stat-tile-val stat-good" id="hsBestScore">--</div>
+          <div class="stat-tile-lbl">歷史最高分數</div>
+        </div>
+        <div class="card stat-tile">
+          <div class="stat-tile-val" id="hsTotalTime">00:00</div>
+          <div class="stat-tile-lbl">累計刷題時間</div>
+        </div>
+      </div>
+
+      <!-- 成績趨勢圖 -->
+      <div class="card hidden" id="historyChartCard">
+        <div class="card-head">
+          <h3>最近測驗分數趨勢</h3>
+          <span class="hint-text">最多顯示最近 15 次測驗成績變化</span>
+        </div>
+        <div class="trend-chart-wrap" id="historyTrendChart"></div>
+      </div>
+
+      <!-- 歷史紀錄清單 -->
+      <div class="card">
+        <div class="card-head">
+          <h3>歷次測驗列表</h3>
+          <span class="hint-text" id="historyListCountText">共 0 筆紀錄</span>
+        </div>
+        <div id="historyListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 5：錯題本 ==================== -->
+    <section id="view-mistakes" class="view">
+      <div class="page-head">
+        <div>
+          <h1>個人錯題本</h1>
+          <p class="hint-text">自動彙整歷次測驗答錯與未作答的題目，幫助考前精準補強。</p>
+        </div>
+        <div class="page-head-actions">
+          <button type="button" class="btn btn-primary" id="practiceAllMistakesBtn">複習錯題</button>
+          <button type="button" class="btn btn-outline-danger btn-sm" id="clearMistakesBtn">清空錯題本</button>
+        </div>
+      </div>
+
+      <div class="card toolbar-card">
+        <div class="toolbar-row">
+          <div class="toolbar-field">
+            <label for="mistakeChapterFilter">篩選章節：</label>
+            <select id="mistakeChapterFilter"></select>
+          </div>
+          <div class="toolbar-field">
+            <label for="mistakeSortSelect">排序方式：</label>
+            <select id="mistakeSortSelect">
+              <option value="wrongCount">錯誤次數（高 → 低）</option>
+              <option value="recent">最近答錯時間</option>
+              <option value="chapter">章節與題號順序</option>
+            </select>
+          </div>
+          <label class="inline-check">
+            <input type="checkbox" id="mistakesShowAnswerToggle" checked />
+            <span>直接顯示正確答案與解析</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="mistakesListContainer"></div>
+    </section>
+
+    <!-- ==================== 視圖 6：題庫總覽 ==================== -->
+    <section id="view-bank" class="view">
+      <div class="page-head">
+        <div>
+          <h1>完整題庫總覽（169 題）</h1>
+          <p class="hint-text">依章節與關鍵字快速檢索《現代物流管理》6 版全 12 章選擇題，適合考前速讀背誦。</p>
+        </div>
+      </div>
+
+      <div class="card toolbar-card">
+        <div class="toolbar-row">
+          <div class="toolbar-field grow">
+            <input type="search" id="bankSearchInput" placeholder="搜尋題目或選項關鍵字（例如：RFID、冷鏈、長鞭效應、EOQ、3PL...）" />
+          </div>
+          <div class="toolbar-field">
+            <select id="bankChapterFilter"></select>
+          </div>
+          <label class="inline-check">
+            <input type="checkbox" id="bankShowAnswerToggle" checked />
+            <span>顯示標準答案與解析</span>
+          </label>
+        </div>
+        <div class="hint-text" id="bankResultMeta" style="margin-top: 8px;"></div>
+      </div>
+
+      <div id="bankListContainer"></div>
+    </section>
+  </main>
+
+  <!-- 暫停遮罩 -->
+  <div class="modal-backdrop hidden" id="pauseOverlay" role="dialog" aria-modal="true">
+    <div class="modal-card modal-center">
+      <div class="modal-emoji">⏸️</div>
+      <h3>測驗計時已暫停</h3>
+      <p>為維持測驗計時準確，暫停期間已隱藏題目內容。</p>
+      <div class="modal-actions center">
+        <button type="button" class="btn btn-primary btn-lg" id="resumeTimerBtn">繼續作答</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 交卷確認彈窗 -->
+  <div class="modal-backdrop hidden" id="submitModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>確認提交作答？</h3>
+      <p id="submitModalMessage"></p>
+      <div class="submit-stats-box" id="submitModalStats"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelSubmitBtn">回去檢查</button>
+        <button type="button" class="btn btn-primary" id="confirmSubmitBtn">確定交卷並批改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知容器 -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- 載入腳本（純靜態載入，直接雙擊 index.html 亦可無障礙執行） -->
+  <script src="data/questions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
