@@ -1,7 +1,7 @@
 /**
  * 物流與供應鏈系統設計 題庫資料
- * 來源：張有恆《現代物流管理》6 版（華泰文化）第 1～12 章選擇題
- * 總計：12 章，169 題
+ * 來源：張有恆《現代物流管理》6 版（華泰文化）第 1～14 章選擇題
+ * 總計：14 章，194 題
  */
 (function (root) {
   const CHAPTERS = [
@@ -16,7 +16,9 @@
     { id: 9, code: 'ch09', title: '第九章 包裝與搬運', shortTitle: 'Ch09 包裝與搬運' },
     { id: 10, code: 'ch10', title: '第十章 物流策略規劃與管理', shortTitle: 'Ch10 物流策略規劃與管理' },
     { id: 11, code: 'ch11', title: '第十一章 全球物流管理', shortTitle: 'Ch11 全球物流管理' },
-    { id: 12, code: 'ch12', title: '第十二章 供應鏈管理策略', shortTitle: 'Ch12 供應鏈管理策略' }
+    { id: 12, code: 'ch12', title: '第十二章 供應鏈管理策略', shortTitle: 'Ch12 供應鏈管理策略' },
+    { id: 13, code: 'ch13', title: '第十三章 物流與供應鏈管理之整合', shortTitle: 'Ch13 物流與供應鏈整合' },
+    { id: 14, code: 'ch14', title: '第十四章 供應鏈跨組織合作與管理', shortTitle: 'Ch14 跨組織合作與管理' }
   ];
 
   const QUESTIONS = [
@@ -2409,6 +2411,183 @@
       },
       answer: 'B',
       explanation: '供應鏈生態系強調串聯上游供應商（①）、納入下游企業網路（③）並透過跨組織協同合作（④）共同因應外部環境變化，而非「②各組織獨立應付」。'
+    },
+    // ==================== 第十三章 物流與供應鏈管理之整合（15 題） ====================
+    {
+      id: 'ch13-q01', chapter: 13, number: 1,
+      question: '下列何者不是台積電所提出之企業經營的核心價值ICIC？',
+      options: { A: 'integrity', B: 'commitment', C: 'independence', D: 'customer trust' },
+      answer: 'C',
+      explanation: 'ICIC 的核心價值包含 Integrity、Commitment、Innovation 與 Customer Trust；Independence 不在其中。'
+    },
+    {
+      id: 'ch13-q02', chapter: 13, number: 2,
+      question: '供應鏈整合成敗最重要的關鍵因素，在於下面彼此互動的何種因素？',
+      options: { A: '溝通', B: '利益', C: '信任', D: '先進科技' },
+      answer: 'C',
+      explanation: '供應鏈成員彼此信任，才能分享資訊、承擔風險並持續合作，是整合成敗的關鍵。'
+    },
+    {
+      id: 'ch13-q03', chapter: 13, number: 3,
+      question: '企業欲成功建立供應鏈管理系統，必須依循一嚴謹的方法與步驟，SCOR 則提供建立供應鏈管理的方法與步驟，一般而言SCOR 程序的範疇，不包括下列哪一項？',
+      options: { A: '規劃', B: '搜尋', C: '行銷', D: '配送' },
+      answer: 'C',
+      explanation: 'SCOR 的主要流程包含規劃、採購、製造、配送及退貨；行銷不是 SCOR 流程範疇。'
+    },
+    {
+      id: 'ch13-q04', chapter: 13, number: 4,
+      question: '為評估SCOR 績效，美國供應鏈協會(Supply Chain Council, 2007)建議之評量尺度，不包括下列哪一項？',
+      options: { A: 'reliability', B: 'responsiveness', C: 'flexibility', D: 'effectiveness' },
+      answer: 'D',
+      explanation: '題目採用的 SCOR 評量尺度包括 reliability、responsiveness、flexibility、cost 與 asset management；effectiveness 不在此列。'
+    },
+    {
+      id: 'ch13-q05', chapter: 13, number: 5,
+      question: '導致物流供應鏈發生「長鞭效應」的原因有下列哪些因素？➀市場需求資訊的扭曲；➁前置時間太長；➂高度變異的訂單波動；➃價格的變動',
+      options: { A: '僅➀➁', B: '僅➁➂', C: '僅➀➂➃', D: '➀➁➂➃均是' },
+      answer: 'D',
+      explanation: '需求訊息扭曲、較長前置時間、訂單波動及價格變動都可能放大上游需求變異，形成長鞭效應。'
+    },
+    {
+      id: 'ch13-q06', chapter: 13, number: 6,
+      question: '星巴克(Starbucks)在交通繁忙且顧客需求極高的地區服務，應採用何種服務方式為最佳？',
+      options: { A: '僅使用引發式流程，依顧客實際需求再準備餐點', B: '僅採用推動式流程，事先預測部分餐點的需求，預先準備適當的食物', C: '採用推動式／引發式混合供應鏈之方式', D: '採用接單後生產(BTO)之服務方式' },
+      answer: 'C',
+      explanation: '混合流程可先以預測準備需求較穩定的部分，再依顧客實際訂單完成其餘作業，兼顧速度與需求變化。'
+    },
+    {
+      id: 'ch13-q07', chapter: 13, number: 7,
+      question: '下面何者是推動式供應鏈的特性？',
+      options: { A: '成本最小化', B: '服務水準最大化', C: '前置時間短', D: '履行訂單' },
+      answer: 'A',
+      explanation: '推動式供應鏈依預測安排生產與補貨，著重透過規模與計畫降低成本。'
+    },
+    {
+      id: 'ch13-q08', chapter: 13, number: 8,
+      question: '下面何者是引發式供應鏈的特性？',
+      options: { A: '成本最小化', B: '服務水準最大化', C: '前置時間長', D: '需求規劃' },
+      answer: 'B',
+      explanation: '引發式流程由實際需求觸發，較能依顧客需求調整並提升服務水準。'
+    },
+    {
+      id: 'ch13-q09', chapter: 13, number: 9,
+      question: '在供應鏈當中，下列哪一類商品比較適合推動式的策略？',
+      options: { A: '食品雜貨', B: '書籍', C: '汽車業', D: '電腦' },
+      answer: 'A',
+      explanation: '食品雜貨需求相對穩定且週轉快，較適合依需求預測規劃供應的推動式策略。'
+    },
+    {
+      id: 'ch13-q10', chapter: 13, number: 10,
+      question: '在供應鏈當中，下列哪一類商品比較適合引發式的策略？',
+      options: { A: '食品雜貨', B: '書籍', C: '汽車業', D: '電腦' },
+      answer: 'D',
+      explanation: '電腦產品需求與規格變化較快，依實際訂單啟動部分供應活動可降低預測錯誤與過時存貨。'
+    },
+    {
+      id: 'ch13-q11', chapter: 13, number: 11,
+      question: '在供應鏈當中，下列哪一類商品比較適合推動式／引發式混合供應鏈的策略？',
+      options: { A: '食品雜貨', B: '書籍', C: '傢俱業', D: '電腦' },
+      answer: 'C',
+      explanation: '家具可先依預測備置共用材料或半成品，再由實際訂單決定款式與後續作業，適合推動與引發混合。'
+    },
+    {
+      id: 'ch13-q12', chapter: 13, number: 12,
+      question: '產品的訂價與存貨管理是屬於供應鏈作業參考模式(SCOR)的哪一個步驟？',
+      options: { A: '規劃', B: '搜尋', C: '製造', D: '配送' },
+      answer: 'A',
+      explanation: 'SCOR 的規劃流程涵蓋供需平衡與相關資源、存貨安排；本題依 PDF 答案將產品訂價與存貨管理歸在規劃。'
+    },
+    {
+      id: 'ch13-q13', chapter: 13, number: 13,
+      question: '回收產品流程是屬於供應鏈作業參考模式(SCOR)的哪一個步驟？',
+      options: { A: '規劃', B: '搜尋', C: '製造', D: '配送' },
+      answer: 'D',
+      explanation: 'SCOR 將退貨與逆向物流活動納入配送流程範疇，因此回收產品流程選配送。'
+    },
+    {
+      id: 'ch13-q14', chapter: 13, number: 14,
+      question: '客戶信用及公司收款，以及管理信用風險是屬於供應鏈作業參考模式(SCOR)的哪一個步驟？',
+      options: { A: '規劃', B: '搜尋', C: '製造', D: '配送' },
+      answer: 'B',
+      explanation: '本題依 PDF 答案將客戶信用、收款與信用風險管理歸於「搜尋」選項；原題選項未列出通常更直接的財務管理流程名稱。'
+    },
+    {
+      id: 'ch13-q15', chapter: 13, number: 15,
+      question: '產品設計和設備管理是屬於供應鏈作業參考模式(SCOR)的哪一個步驟？',
+      options: { A: '規劃', B: '搜尋', C: '製造', D: '配送' },
+      answer: 'C',
+      explanation: 'SCOR 製造流程涉及產品與生產設備相關作業；依題目所列選項，產品設計和設備管理選製造。'
+    },
+    // ==================== 第十四章 供應鏈跨組織合作與管理（10 題） ====================
+    {
+      id: 'ch14-q01', chapter: 14, number: 1,
+      question: '供應鏈跨組織合作型態，不包括下列哪一種方式？',
+      options: { A: '垂直合作', B: '水平合作', C: '勾結合作', D: '全面合作' },
+      answer: 'C',
+      explanation: '垂直、水平與全面合作是供應鏈跨組織合作型態；「勾結合作」不是此分類中的合作方式。'
+    },
+    {
+      id: 'ch14-q02', chapter: 14, number: 2,
+      question: '沃爾瑪公司所採用的「合作規劃、預測及補貨」(CPFR)之商業模式，是屬於下列哪一種合作方式？',
+      options: { A: '垂直合作', B: '水平合作', C: '聯盟合作', D: '全面合作' },
+      answer: 'A',
+      explanation: '零售商與供應商在供應鏈上下游共同規劃、預測及補貨，屬於垂直合作。'
+    },
+    {
+      id: 'ch14-q03', chapter: 14, number: 3,
+      question: '合作的每一成員，皆有「風險共擔」、「有利同享」、「患難與共」之「生命共同體」的體認，是屬於下列哪一種合作方式？',
+      options: { A: '垂直合作', B: '水平合作', C: '聯盟合作', D: '全面合作' },
+      answer: 'D',
+      explanation: '全面合作強調夥伴成員形成共同體，共同承擔風險並分享合作利益。'
+    },
+    {
+      id: 'ch14-q04', chapter: 14, number: 4,
+      question: '公司採合資或聯盟型態的合作形式，係屬於下列哪一種跨組織的合作結構？',
+      options: { A: '非正式的合作', B: '非正式跨組織的網路結構', C: '正式跨組織的網路結構', D: '正式的合作' },
+      answer: 'C',
+      explanation: '合資或聯盟以正式跨組織網路安排成員間的合作關係。'
+    },
+    {
+      id: 'ch14-q05', chapter: 14, number: 5,
+      question: '零售商為了減少店內的存貨囤積，通常不會準備太多的貨品，若適逢市場發生重大需求量的增加，才會緊急向供應商下訂單，此稱為：',
+      options: { A: 'CR', B: 'QR', C: 'POS', D: 'ECR' },
+      answer: 'A',
+      explanation: 'CR（Continuous Replenishment，連續補貨）依需求資訊持續補貨，協助零售端降低囤貨。'
+    },
+    {
+      id: 'ch14-q06', chapter: 14, number: 6,
+      question: '交易成本通常不應包括下列哪一項成本？',
+      options: { A: '搜尋成本', B: '談判成本', C: '契約成本', D: '回扣成本' },
+      answer: 'D',
+      explanation: '搜尋、談判及契約成本屬於交易成本；回扣成本不是通常列舉的交易成本類型。'
+    },
+    {
+      id: 'ch14-q07', chapter: 14, number: 7,
+      question: '學者對跨組織合作的理論，不包括下列何者？',
+      options: { A: '資源互賴理論', B: '交易成本理論', C: '機會成本理論', D: '網路組織理論' },
+      answer: 'C',
+      explanation: '常見解釋包含資源互賴、交易成本與網路組織理論；機會成本理論不在此列。'
+    },
+    {
+      id: 'ch14-q08', chapter: 14, number: 8,
+      question: '企業進行跨組織合作可能發生的風險，不包括下面哪一項？',
+      options: { A: '責任分擔', B: '研發技術', C: '全面合作', D: '機密洩漏' },
+      answer: 'C',
+      explanation: '全面合作是合作型態；責任分擔、研發技術與機密洩漏則可能涉及合作風險。'
+    },
+    {
+      id: 'ch14-q09', chapter: 14, number: 9,
+      question: '為了要預防無效率的合作夥伴或供應商，可採取下列何種作法？',
+      options: { A: '提高價格', B: '合約定期更換', C: '訴諸法律', D: '採取重罰策略' },
+      answer: 'B',
+      explanation: '定期檢視並更換合約可重新評估合作績效，預防持續與低效率夥伴合作。'
+    },
+    {
+      id: 'ch14-q10', chapter: 14, number: 10,
+      question: '由供應商、配銷商及零售商之間，彼此從事聯合產品設計、物流共同化等，是屬於哪一種合作方式？',
+      options: { A: '垂直合作', B: '水平合作', C: '全面合作', D: '勾結合作' },
+      answer: 'B',
+      explanation: 'PDF 標準答案列為水平合作（B）。題幹列出的供應商、配銷商與零售商通常位於供應鏈不同層級，依此描述也可能被理解為垂直合作；保留原 PDF 答案供對照。'
     }
   ];
 

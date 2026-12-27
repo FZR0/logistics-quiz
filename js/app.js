@@ -326,7 +326,7 @@
     });
 
     $('selectFinalChaptersBtn').addEventListener('click', () => {
-      state.setup.selectedChapters = [7, 8, 9, 10, 11, 12];
+      state.setup.selectedChapters = [7, 8, 9, 10, 11, 12, 13, 14];
       renderChapterSelector();
       updateSetupSummary();
     });
@@ -1227,7 +1227,7 @@
         const wrongAll = (item.wrongCount || 0) + (item.unansweredCount || 0);
         const chText =
           item.chapters && item.chapters.length === bank.chapters.length
-            ? '全 12 章'
+            ? `全 ${bank.chapters.length} 章`
             : `Ch${(item.chapters || []).join(', ')}`;
 
         return `
@@ -1404,7 +1404,7 @@
   // ==================== 視圖 5：個人錯題本 ====================
   function populateChapterSelect(selectEl) {
     selectEl.innerHTML =
-      `<option value="all">全部 12 章</option>` +
+      `<option value="all">全部 ${bank.chapters.length} 章</option>` +
       bank.chapters
         .map((ch) => `<option value="${ch.id}">${escapeHtml(ch.shortTitle)} (${chapterCountMap[ch.id]}題)</option>`)
         .join('');
